@@ -1,6 +1,6 @@
 # מתכון לסל (Matkon LaSal): גרסאות להורדה
 
-הגרסה העדכנית: [recipe-cart-il-0.11.0.zip](https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/recipe-cart-il-0.11.0.zip)
+הגרסה העדכנית: [recipe-cart-il-0.12.0.zip](https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/recipe-cart-il-0.12.0.zip)
 
 הוראות התקנה ועדכון: [התקנה.md](התקנה.md)
 
