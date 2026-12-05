@@ -1,5 +1,5 @@
 {
-  "version": "0.12.1",
-  "notes": "תיקון: בשופרסל, מוצר שכבר היה בסל מתווסף לכמות הקיימת במקום להחליף אותה",
-  "downloadUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/recipe-cart-il-0.12.1.zip"
+  "version": "0.13.0",
+  "notes": "ניסוח אחיד וברור יותר בכל החלונות, דף ההגדרות מציג את הארוחה והחיסכון, ובדיקה קלה יותר בדפים שאינם מתכונים",
+  "downloadUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/recipe-cart-il-0.13.0.zip"
 }
