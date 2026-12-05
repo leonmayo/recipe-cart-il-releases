@@ -1,5 +1,5 @@
 {
-  "version": "0.10.7",
-  "notes": "פיצול הסל בין שתי רשתות, מצרכים שתמיד יש בבית, ושיפורים בזיהוי מוצרים",
-  "downloadUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/recipe-cart-il-0.10.7.zip"
+  "version": "0.11.0",
+  "notes": "חדש: כמה מתכונים בהזמנה אחת. לחצו \"➕ לארוחה\" בכל מתכון, ומצרכים משותפים יחוברו",
+  "downloadUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/recipe-cart-il-0.11.0.zip"
 }
