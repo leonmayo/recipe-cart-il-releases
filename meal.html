@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>ארוחה ששיתפו איתכם · מתכון לסל</title>
+<meta property="og:title" content="ארוחה ששיתפו איתכם · מתכון לסל">
+<meta property="og:description" content="רשימת מתכונים, ואפשרות להזמין את כל המצרכים בלחיצה מהסופר">
+<style>
+  :root { --brand: #e3001b; --meal: #6a4fb3; --ink: #222; --muted: #666; --line: #e7e3ef; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, "Segoe UI", sans-serif; color: var(--ink); background: #faf8fd; line-height: 1.5; }
+  main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
+  .brand { font-weight: bold; color: var(--brand); font-size: 15px; }
+  h1 { font-size: 26px; margin: 6px 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+  .dish h2 { font-size: 18px; margin: 0; }
+  .dish h2 a { color: var(--ink); text-decoration: none; }
+  .dish h2 a:hover { text-decoration: underline; }
+  .meta { font-size: 13px; color: var(--meal); margin-top: 2px; }
+  details { margin-top: 8px; font-size: 14px; }
+  summary { cursor: pointer; color: var(--muted); }
+  details ul { margin: 6px 0 0; padding-inline-start: 20px; }
+  .cta { background: #fff4f5; border-color: #f6c9ce; }
+  .cta h2 { margin: 0 0 6px; font-size: 18px; }
+  .cta ol { margin: 6px 0 10px; padding-inline-start: 20px; }
+  .btn { display: inline-block; background: var(--brand); color: #fff; text-decoration: none; font-weight: bold; padding: 11px 18px; border-radius: 8px; }
+  .btn.ghost { background: #fff; color: #444; border: 1.5px solid #bbb; margin-inline-start: 8px; font-weight: normal; }
+  .ok { background: #f1fbf3; border-color: #cfe9d6; }
+  .note { font-size: 13px; color: var(--muted); }
+  .empty { text-align: center; padding: 40px 16px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">🛒 מתכון לסל</div>
+  <div id="loading" class="note">טוען…</div>
+
+  <section id="meal" hidden>
+    <h1>🍽 ארוחה ששיתפו איתכם</h1>
+    <p class="sub" id="count"></p>
+    <div id="dishes"></div>
+  </section>
+
+  <section id="has-ext" class="card ok" hidden>
+    <b>התוסף מתכון לסל מותקן אצלכם.</b> בחלון שבפינת המסך לחצו "להוסיף לארוחה שלי", ואז "בדיקת רשתות והזמנת הכול".
+  </section>
+
+  <section id="no-ext" class="card cta" hidden>
+    <h2>להזמין את כל המצרכים בלחיצה אחת</h2>
+    <p>התוסף <b>מתכון לסל</b> ל-Chrome במחשב בודק באיזה סופר (שופרסל, רמי לוי, קרפור, טיב טעם, קשת טעמים) יש את כל המצרכים, מחבר מצרכים שחוזרים בכמה מתכונים וממלא את הסל. הוא חינמי.</p>
+    <ol>
+      <li>מורידים את הקובץ וחולצים אותו לתיקייה קבועה.</li>
+      <li>ב-Chrome פותחים <b>chrome://extensions</b>, מדליקים "מצב מפתח" ובוחרים "טען פריט לא ארוז".</li>
+      <li>חוזרים לקישור הזה ומוסיפים את הארוחה.</li>
+    </ol>
+    <a class="btn" id="download" href="https://github.com/leonmayo/recipe-cart-il-releases">להורדת התוסף</a><a class="btn ghost" href="https://github.com/leonmayo/recipe-cart-il-releases/blob/main/%D7%94%D7%AA%D7%A7%D7%A0%D7%94.md">הוראות התקנה מלאות</a>
+    <p class="note">בינתיים, רשימת המצרכים של כל מתכון מופיעה למעלה תחת "המצרכים".</p>
+  </section>
+
+  <section id="bad" class="empty" hidden>
+    <h1>לא מצאנו כאן ארוחה</h1>
+    <p class="sub">ייתכן שהקישור נקטע. בקשו ממי ששלח אותו לשלוח שוב.</p>
+  </section>
+</main>
+<script>
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // Same format as src/lib/basket.js in the extension: #m=<deflate-raw, base64url JSON>.
+  async function decode(hash) {
+    const text = String(hash || '').replace(/^#?m=/, '');
+    if (!text || text.length > 30000 || !/^[A-Za-z0-9_-]+$/.test(text)) return [];
+    const bin = atob(text.replace(/-/g, '+').replace(/_/g, '/'));
+    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    const out = new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')));
+    const data = JSON.parse(await out.text());
+    if (!data || data.v !== 1 || !Array.isArray(data.d)) return [];
+    return data.d.slice(0, 12).filter(Array.isArray).map((r) => ({
+      name: typeof r[0] === 'string' ? r[0].slice(0, 200) : 'מתכון',
+      url: typeof r[1] === 'string' && /^https?:\/\//i.test(r[1]) ? r[1] : '',
+      base: Number(r[2]) || 0,
+      servings: Number(r[3]) || 1,
+      lines: (Array.isArray(r[4]) ? r[4] : []).slice(0, 80).filter((l) => typeof l === 'string').map((l) => l.slice(0, 300)),
+    })).filter((d) => d.url && d.lines.length);
+  }
+
+  function servingsText(d) {
+    if (d.base) return `${d.servings} מנות`;
+    return d.servings === 1 ? 'כמות רגילה' : `פי ${d.servings}`;
+  }
+
+  function host(url) {
+    try { return new URL(url).host.replace(/^www\./, ''); } catch (e) { return ''; }
+  }
+
+  async function show() {
+    let dishes = [];
+    try { dishes = await decode(location.hash); } catch (e) { dishes = []; }
+    $('loading').hidden = true;
+    $('bad').hidden = dishes.length > 0;
+    $('meal').hidden = !dishes.length;
+    if (!dishes.length) return;
+    $('count').textContent = dishes.length === 1 ? 'מתכון אחד' : `${dishes.length} מתכונים`;
+    $('dishes').innerHTML = dishes.map((d) => `
+      <article class="card dish">
+        <h2><a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.name)}</a></h2>
+        <div class="meta">${esc(servingsText(d))} · ${esc(host(d.url))}</div>
+        <details><summary>המצרכים (${d.lines.length})</summary><ul>${d.lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul></details>
+      </article>`).join('');
+  }
+
+  // The extension marks the page when it is installed.
+  function extensionState() {
+    const has = document.documentElement.hasAttribute('data-matkon-lasal');
+    $('has-ext').hidden = !has;
+    $('no-ext').hidden = has;
+  }
+  new MutationObserver(extensionState).observe(document.documentElement, { attributes: true, attributeFilter: ['data-matkon-lasal'] });
+  extensionState();
+
+  // Link the download button to the newest release.
+  fetch('latest.json', { cache: 'no-store' }).then((r) => r.json()).then((l) => {
+    if (l && /^https:\/\/raw\.githubusercontent\.com\/leonmayo\/recipe-cart-il-releases\//.test(l.downloadUrl)) $('download').href = l.downloadUrl;
+  }).catch(() => {});
+
+  window.addEventListener('hashchange', show);
+  show();
+})();
+</script>
+</body>
+</html>
