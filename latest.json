@@ -1,5 +1,5 @@
 {
-  "version": "0.13.0",
-  "notes": "ניסוח אחיד וברור יותר בכל החלונות, דף ההגדרות מציג את הארוחה והחיסכון, ובדיקה קלה יותר בדפים שאינם מתכונים",
-  "downloadUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/recipe-cart-il-0.13.0.zip"
+  "version": "0.13.1",
+  "notes": "תיקון: כשרשת לא מוכרת מצרך, חלון הסל לא מציע במקומו מוצר לא קשור (למשל סבון)",
+  "downloadUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/recipe-cart-il-0.13.1.zip"
 }
