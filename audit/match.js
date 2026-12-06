@@ -168,7 +168,7 @@
     'סטייק', 'פירורי', 'ריבת', 'סלט']); // "סטייק דנוור" is no "סטייק פרגית", "ריבת תות" no "ריבת תפוזים" // "קפה טורקי" is no "נס קפה", "פלפל אדום" no "פלפל צ'ילי"
   // Words that name the form: without them it's another product
   // ("קמח תפוחי אדמה" is not potatoes, "זרעי כוסברה" not fresh coriander).
-  const FORMS = new Set(['קמח', 'מיץ', 'שמן', 'רוטב', 'זרעי', 'תמצית', 'חמאת', 'ממרח', 'רכז', 'ריבת', 'לשתייה', 'לשתיה']); // drinking yogurt
+  const FORMS = new Set(['קמח', 'מיץ', 'שמן', 'רוטב', 'זרעי', 'תמצית', 'חמאת', 'ממרח', 'רכז', 'ריבת', 'לשתייה', 'לשתיה', 'לריזוטו', 'לסושי', 'לפופקורן']); // drinking yogurt
   function nearMatch(query, name) {
     const q = words(query).filter((w) => !NEUTRAL.has(w) && !/^\d/.test(w));
     const n = nameWords(name).map(stem);
@@ -187,7 +187,8 @@
   const SWEETS_AISLE = /ממתק|שוקולד|סוכריות|וופל|ביסקוו|עוגיות|חטיפ|בייגלה|פריכיות/;
   const SWEETS_QUERY = /שוקולד|סוכרי|וופל|ביסקוו|עוגי|חטיף|ממתק|בייגלה|פריכי|קקאו|לוטוס|מרשמלו|סוכריות/;
   const drinkConflict = (query, cand) => {
-    const cat = String(cand.category || '');
+    // The leaf aisle only: top levels are broad ("לחמים עוגות ועוגיות", "חלב ומשקאות חלב").
+    const cat = String(cand.category || '').split(' / ').pop();
     const q = words(query).join(' ');
     return (DRINK_AISLE.test(cat) && !DRINK_QUERY.test(q)) || (SWEETS_AISLE.test(cat) && !/פיצוח|אגוז|שקד/.test(cat) && !SWEETS_QUERY.test(q));
   };
