@@ -1,8 +1,8 @@
 # מתכון לסל (Matkon LaSal): גרסאות להורדה
 
-הגרסה העדכנית: [recipe-cart-il-0.16.0.zip](https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/recipe-cart-il-0.16.0.zip)
+הגרסה העדכנית: [recipe-cart-il-0.16.1.zip](https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/recipe-cart-il-0.16.1.zip)
 
-אפליקציית אנדרואיד: [matkon-lasal-0.4.5.apk](https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.4.5.apk) (מגרסה 0.4.1 היא מתעדכנת לבד)
+אפליקציית אנדרואיד: [matkon-lasal-0.4.6.apk](https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.4.6.apk) (מגרסה 0.4.1 היא מתעדכנת לבד)
 
 הוראות התקנה ועדכון: [התקנה.md](התקנה.md)
 
