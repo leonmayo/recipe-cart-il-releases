@@ -21,7 +21,13 @@
 
   // Hebrew nouns change their ending between singular, plural and construct
   // forms (עגבנייה / עגבניות, ביצה / ביצים). Compare on a rough stem.
+  // Final letters too: "מלפפונים" stems to "מלפפונ", and "מלפפון" must match it.
+  const FINALS = { ך: 'כ', ם: 'מ', ן: 'נ', ף: 'פ', ץ: 'צ' };
   function stem(word) {
+    return stemWord(word).replace(/[ךםןףץ]/g, (c) => FINALS[c]);
+  }
+
+  function stemWord(word) {
     // "חוייאג'" / "חוויאג'": stores and recipes double ו and י differently.
     let w = word.replace(/יי/g, 'י').replace(/וו/g, 'ו');
     if (/^חו+י*א?י*ג$/.test(w)) return 'חויאג'; // חוויאג' / חוייאג' / חווג' / חוואיג'
@@ -29,6 +35,7 @@
     if (w === 'תימין') return 'טימין'; // recipes write תימין, stores טימין
     if (/^סגול(ה|ים|ות)?$/.test(w)) return 'אדום';
     if (w === 'חאנות') return 'חנות'; // "ראס אל חאנות"
+    if (w === 'על') return 'אל'; // "ראס על חנות"
     if (w === 'גרעיני') return 'גרגירי'; // "גרעיני תירס מתוק" // "בצל סגול" is "בצל אדום" at most stores
     if (w === 'לריזוטו' || w === 'ארבוריו') return 'ריזוטו'; // "אורז לריזוטו" is "אורז ארבוריו"
     if (w.length > 4) w = w.replace(/(ים|ות|יות)$/, '');
@@ -72,7 +79,7 @@
   const FROZEN = /^(קפוא|קפואה|קפואים|קפואות|מוקפא|מוקפאת|מוקפאים|מוקפאות)$/;
   const isFrozen = (cand) => /קפוא|מוקפא/.test(`${matchName(cand)}`);
   // White is the default variety: "תפוח אדמה לבן", "סוכר לבן" are what a recipe means.
-  const DEFAULT_VARIETY = new Set(['לבן', 'לבנה']);
+  const DEFAULT_VARIETY = new Set(['לבן', 'לבנה', 'לבנ']); // 'לבנ' is the stem
   const WHITE_BY_DEFAULT = new Set(['תפוח', 'סוכר', 'קמח', 'אורז']); // but not "ממרח שוקולד לבן"
 
   // Aisles a cooking ingredient doesn't come from.
@@ -191,12 +198,15 @@
   // Leaf aisles that name another kind of product: "פרוטיס אננס/מלון" in "יוגורט"
   // for "מלון", "זית ירוק עשבי תיבול" in "זיתים", "לחם כפרי אגוזים" in "לחמים".
   const LEAF_KINDS = [[/(^| )יוגורט/, /יוגורט|לבנה|לבן/], [/(^| )זיתים/, /זית/], [/(^| )קטשופ/, /קטשופ/], [/(^| )גלידו?ת/, /גליד/],
-    [/(^| )לחמים/, /לחם|לחמני|באגט|פית|חל[הו]|טורטי|בייגל|פרנה|ציאבטה|מצ/]];
+    [/(^| )לחמים/, /לחם|לחמני|באגט|פית|חל[הו]|טורטי|בייגל|פרנה|ציאבטה|מצ/], [/נקניק/, /נקניק|קבנוס|סלמי|פסטרמה|מורטדלה/]];
+  // Pickled is another form: "מלפפונים בחומץ עלי דפנה פטרוזיליה" for "עלי פטרוזיליה".
+  const PICKLED = /(^| )(בחומץ|חומץ|כבוש|כבושה|כבושים|כבושות|מוחמץ|מוחמצת|מוחמצים|חמוצים|במלח)( |$)/;
   const drinkConflict = (query, cand) => {
     // The leaf aisle only: top levels are broad ("לחמים עוגות ועוגיות", "חלב ומשקאות חלב").
     const cat = String(cand.category || '').split(' / ').pop();
     const q = words(query).join(' ');
     if (LEAF_KINDS.some(([leaf, wants]) => leaf.test(cat) && !wants.test(q))) return true;
+    if ((PICKLED.test(words(cand.name).join(' ')) || /חמוצ/.test(cat)) && !PICKLED.test(q) && !/חמו[צץ]|חומץ/.test(q)) return true;
     return (DRINK_AISLE.test(cat) && !DRINK_QUERY.test(q)) || (SWEETS_AISLE.test(cat) && !/פיצוח|אגוז|שקד/.test(cat) && !SWEETS_QUERY.test(q));
   };
   const isOtherProduct = (query, name) => {
