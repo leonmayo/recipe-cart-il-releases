@@ -287,7 +287,8 @@
     q = q.replace(/^(אבקת|תבלין)\s+קארי(\s+צהוב(ה)?)?$/, 'קארי'); // "תבלין קארי צהוב" found curry paste
     q = q.replace(/^אגוזים(\s+(טחונים|קצוצים|גרוסים))?$/, 'אגוזי מלך'); // found nut breadcrumbs, Brazil nuts and nutmeg
     q = q.replace(/^בצלים\s+סגולים$/, 'בצל סגול'); // the matcher treats סגול as אדום
-    q = q.replace(/^גרגירי\s+(?=(חילבה|כוסברה|כמון|שומר|פלפל)(\s|$))/, ''); // spice seeds: "חילבה"
+    q = q.replace(/^גרגירי\s+(?=(חילבה|כוסברה|כמון|שומר|פלפל|הל)(\s|$))/, ''); // spice seeds: "חילבה"
+    q = q.replace(/^חזות\s+עוף/, 'חזה עוף'); // "2 חזות עוף"
     q = q.replace(/\s+(מלוחים|מלוחות|מלוח|מלוחה)$/, ''); // "בוטנים קלויים מלוחים"
     if (/^פלפל(ים)?(\s|$)/.test(q) && /(^|\s)חריפ(ים|ה|ות)?(\s|$)|חריף/.test(q)) q = 'פלפל חריף'; // "פלפלים ירוקים חריפים"
     // Fresh ginger root unless the recipe asks for the ground spice.

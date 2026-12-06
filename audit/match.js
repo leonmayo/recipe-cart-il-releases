@@ -27,7 +27,9 @@
     if (/^חו+י*א?י*ג$/.test(w)) return 'חויאג'; // חוויאג' / חוייאג' / חווג' / חוואיג'
     if (/^סריר?א?צה$/.test(w)) return 'סרירצה'; // סרירצ'ה / סריראצה
     if (w === 'תימין') return 'טימין'; // recipes write תימין, stores טימין
-    if (/^סגול(ה|ים|ות)?$/.test(w)) return 'אדום'; // "בצל סגול" is "בצל אדום" at most stores
+    if (/^סגול(ה|ים|ות)?$/.test(w)) return 'אדום';
+    if (w === 'חאנות') return 'חנות'; // "ראס אל חאנות"
+    if (w === 'גרעיני') return 'גרגירי'; // "גרעיני תירס מתוק" // "בצל סגול" is "בצל אדום" at most stores
     if (w === 'לריזוטו' || w === 'ארבוריו') return 'ריזוטו'; // "אורז לריזוטו" is "אורז ארבוריו"
     if (w.length > 4) w = w.replace(/(ים|ות|יות)$/, '');
     if (w.length > 3) w = w.replace(/[הת]$/, '');
@@ -46,7 +48,8 @@
     'מוחמץ', 'מוחמצים', 'מוחמצת', 'כבוש', 'כבושים', 'כבושה', 'חמוצים', 'ממולא', 'ממולאים', 'משקה', 'משקאות',
     'מבושל', 'מבושלת', 'מבושלים', 'בואקום', // precooked corn in vacuum packs
     'קלוי', 'קלויה', 'קלויים', 'קלויות', // a jar of roasted peppers for "פלפלים אדומים"
-    'בחומץ']; // pickled cucumbers for "מלפפון"
+    'בחומץ', // pickled cucumbers for "מלפפון"
+    'מסוכרים', 'מסוכרות', 'מסוכר']; // candied hazelnuts for "אגוזים"
   // Shufersal has no aisles in its search results, so canned goods and fresh
   // produce are told apart by their names too.
   const CANNED_NAME = /(^| )(בקופסא|בקופסה|קופסת|שימורי)( |$)/; // pickles are penalized above
@@ -90,7 +93,8 @@
   const KINDS = new Set(['לחמית', 'ציפוי', 'רוטב', 'ממרח', 'מחית', 'משקה', 'חטיף', 'חטיפי', 'ביסלי', 'ציפס', 'עוגיות', 'עוגת', 'עוגה', 'קרם', 'רביולי',
     'דניאלה', 'מעדן', 'תה', 'קפה', 'קפסולות', 'בירה', 'סודה', 'יוגורט', 'גלידה', 'שניצל', 'סירופ', 'ריבת', 'ריבה', 'קציצות', 'שנייק', 'מרק', 'סלטי', 'גבינה', 'גבינת',
     'אטריות', 'פסטה', 'נודלס', 'קטשופ', 'מיונז',
-    'דגני', 'גרנולה', 'מוזלי', 'קרקר', 'ליקר', 'איולי', 'נקניקיות', 'נקניק', 'פסטרמה', 'שורש']); // "דגני סלקט בננה", "נקניקיות פרגיות", "שורש פטרוזיליה" // "אטריות עדשים כתומות", "קטשופ סרירצ'ה"
+    'דגני', 'גרנולה', 'מוזלי', 'קרקר', 'ליקר', 'איולי', 'נקניקיות', 'נקניק', 'פסטרמה', 'שורש',
+    'בייגלה', 'פריכיות', 'קינדר', 'וופל', 'ופל']); // "צ'וקטה בייגלה סרירצ'ה", "קינדר ביצת הפתעה" // "דגני סלקט בננה", "נקניקיות פרגיות", "שורש פטרוזיליה" // "אטריות עדשים כתומות", "קטשופ סרירצ'ה"
   // Named cheeses: "מוצרלה" is "גבינת מוצרלה", "גבינת קוטג'" is "קוטג' 9%".
   const CHEESES = new Set(['מוצרלה', 'פרמזן', 'פטה', 'בולגרית', 'קוטג', 'ריקוטה', 'מסקרפונה', 'חלומי', 'צפתית', 'גאודה', 'צדר', 'ברי', 'קממבר', 'כנען', 'חמד',
     'עיזים', 'רוקפור', 'גורגונזולה', 'אמנטל', 'גבע', 'עמק', 'שמנת', 'לבנה', 'צהובה', 'מלוחה', 'קשה']);
@@ -129,7 +133,9 @@
   const kindsIn = (ws) => MEAT_KINDS.filter((k) => ws.some((w) => w === k || stem(w) === k || w === k + 'ים'));
   function meatConflict(query, name) {
     const q = words(query);
-    const n = words(name);
+    let n = words(name);
+    const flavour = n.findIndex((w) => /^(בטעם|טעם)$/.test(w));
+    if (flavour >= 0) n = n.slice(0, flavour); // "אבקת מרק בטעם עוף" has no chicken in it
     const qk = kindsIn(q);
     const nk = kindsIn(n);
     if (qk.length && nk.length && !nk.some((k) => qk.includes(k))) return true;
@@ -149,7 +155,7 @@
   // match a word that says which one: "אבקת סוכר" is no "אבקת פסיליום".
   const GENERIC = new Set(['אבקת', 'אבקה', 'קמח', 'תבלין', 'תבליני', 'רוטב', 'גבינת', 'גבינה', 'מיץ', 'שמן', 'תערובת', 'עלי', 'עלים', 'זרעי', 'זרעים',
     'פסטה', 'אטריות', 'ממרח', 'תמצית', 'חמאת', 'רכז', 'בשר', 'גרגירי',
-    'קפה', 'פלפל', 'רצועות']); // "קפה טורקי" is no "נס קפה", "פלפל אדום" no "פלפל צ'ילי"
+    'קפה', 'פלפל', 'רצועות', 'שלם', 'שלמה', 'שלמים', 'גרעיני', 'נתחי', 'בצלצלי']); // "קפה טורקי" is no "נס קפה", "פלפל אדום" no "פלפל צ'ילי"
   // Words that name the form: without them it's another product
   // ("קמח תפוחי אדמה" is not potatoes, "זרעי כוסברה" not fresh coriander).
   const FORMS = new Set(['קמח', 'מיץ', 'שמן', 'רוטב', 'זרעי', 'תמצית', 'חמאת', 'ממרח', 'רכז']);
@@ -157,10 +163,22 @@
     const q = words(query).filter((w) => !NEUTRAL.has(w) && !/^\d/.test(w));
     const n = nameWords(name).map(stem);
     const has = (w) => n.some((x) => wordMatches(x, stem(w)));
-    if (!q.some((w) => !GENERIC.has(w) && has(w))) return false;
-    return q.every((w) => !FORMS.has(w) || has(w));
+    const generic = (w) => GENERIC.has(w) || GENERIC.has(w.replace(/י$/, '')); // "פלפלי צ'ילי"
+    // The first word that says which product must be there: "אורז פרסי" is no "לימונים פרסים".
+    const head = q.find((w) => !generic(w));
+    if (!head || !has(head)) return false;
+    // "אבקת מרק" is not "שקדי מרק"; but "אבקת קינמון" may be "קינמון טחון".
+    const isForm = (w) => FORMS.has(w) || (w === 'אבקת' && !SPICES.has(head) && head !== 'קארי');
+    return q.every((w) => !isForm(w) || has(w));
   }
-  const drinkConflict = (query, cand) => DRINK_AISLE.test(String(cand.category || '')) && !DRINK_QUERY.test(words(query).join(' '));
+  // Sweets and snack aisles: a Kinder egg in "ביצי שוקולד", "אמיצ'לי אגוז" in "וופלים".
+  const SWEETS_AISLE = /ממתק|שוקולד|סוכריות|וופל|ביסקוו|עוגיות|חטיפ|בייגלה|פריכיות/;
+  const SWEETS_QUERY = /שוקולד|סוכרי|וופל|ביסקוו|עוגי|חטיף|ממתק|בייגלה|פריכי|קקאו|לוטוס|מרשמלו|סוכריות/;
+  const drinkConflict = (query, cand) => {
+    const cat = String(cand.category || '');
+    const q = words(query).join(' ');
+    return (DRINK_AISLE.test(cat) && !DRINK_QUERY.test(q)) || (SWEETS_AISLE.test(cat) && !/פיצוח|אגוז|שקד/.test(cat) && !SWEETS_QUERY.test(q));
+  };
   const isOtherProduct = (query, name) => {
     const n = words(name).join(' ');
     const q = words(query).join(' ');
@@ -183,6 +201,7 @@
   function wordMatches(a, b) {
     if (a === b) return true;
     const [short, long] = a.length < b.length ? [a, b] : [b, a];
+    if (short.length < 2) return false; // the "ל" of "1 ל'" is no "ליים" (stemmed "לים")
     return long.startsWith(short) && ENDING.test(long.slice(short.length));
   }
 
@@ -365,7 +384,8 @@
     const done = () => cands.some((c) => isGoodMatch(query, c) && !isVariety(query, c));
     if (!done()) {
       const variants = [singular(qWords.join(' '))];
-      if (qWords.some((w) => w === 'תימין')) variants.unshift(qWords.map((w) => (w === 'תימין' ? 'טימין' : w)).join(' '));
+      const SPELLINGS = { תימין: 'טימין', חנות: 'חאנות', גרגירי: 'גרעיני' }; // the stores' spellings
+      if (qWords.some((w) => SPELLINGS[w])) variants.unshift(qWords.map((w) => SPELLINGS[w] || w).join(' '));
       // "גבינת פרמז'ן" -> "פרמז'ן", "עלי תרד בייבי" -> "תרד בייבי".
       if (qWords.length > 1 && GENERIC.has(words(qWords[0])[0]) && !FORMS.has(words(qWords[0])[0])) variants.push(qWords.slice(1).join(' '));
       if (qWords.length > 1) variants.push(qWords.slice(0, -1).join(' '), qWords[0]);
