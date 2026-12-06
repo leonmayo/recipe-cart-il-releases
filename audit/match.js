@@ -49,7 +49,8 @@
     'מבושל', 'מבושלת', 'מבושלים', 'בואקום', // precooked corn in vacuum packs
     'קלוי', 'קלויה', 'קלויים', 'קלויות', // a jar of roasted peppers for "פלפלים אדומים"
     'בחומץ', // pickled cucumbers for "מלפפון"
-    'מסוכרים', 'מסוכרות', 'מסוכר']; // candied hazelnuts for "אגוזים"
+    'מסוכרים', 'מסוכרות', 'מסוכר', // candied hazelnuts for "אגוזים"
+    'מיובשת', 'מיובשים', 'מיובשות']; // dried banana for "בננה"
   // Shufersal has no aisles in its search results, so canned goods and fresh
   // produce are told apart by their names too.
   const CANNED_NAME = /(^| )(בקופסא|בקופסה|קופסת|שימורי)( |$)/; // pickles are penalized above
@@ -102,7 +103,7 @@
   // A named cheese in a product for a query that names no cheese: "פטה שקדים עשבי תיבול".
   const NAMED_CHEESES = /^(מוצרלה|פרמזן|פטה|בולגרית|קוטג|ריקוטה|מסקרפונה|חלומי|צפתית|גאודה|צדר|קממבר)$/;
   // Drinks aisles: "כנען אדום-דלתון" (a wine) for "גבינת כנען".
-  const DRINK_AISLE = /משקאות|שתייה|יין|יינות|בירה|בירות|אלכוהול|ליקר|מיצים|(^|[\s,/])(קפה|תה)([\s,/]|$)/;
+  const DRINK_AISLE = /משקאות|שתייה|שתיה|פחיות|יין|יינות|בירה|בירות|אלכוהול|ליקר|מיצים|(^|[\s,/])(קפה|תה)([\s,/]|$)/;
   const DRINK_QUERY = /(^| )(יין|ערק|בירה|וודקה|ליקר|ברנדי|קוניאק|רום|משקה|מיץ|קפה|תה|נס)( |$)/;
   const CHEESE_ADJECTIVES = new Set(['שמנת', 'לבנה', 'צהובה', 'מלוחה', 'קשה']);
   const isCheese = (w) => /^גבינ/.test(w);
@@ -178,7 +179,8 @@
     const head = q.find((w) => !generic(w));
     if (!head || !has(head)) return false;
     // "אבקת מרק" is not "שקדי מרק"; but "אבקת קינמון" may be "קינמון טחון".
-    const isForm = (w) => FORMS.has(w) || (w === 'אבקת' && !SPICES.has(head) && head !== 'קארי');
+    // "עוף טחון" is not "עוף מחולק"; a spice may be sold whole or ground.
+    const isForm = (w) => FORMS.has(w) || ((w === 'אבקת' || GROUND.test(w)) && !SPICES.has(head) && head !== 'קארי');
     // A spice blend must be a spice: "קציצות המבורגר" is no "תבלין קציצות".
     if (q[0] === 'תבלין' && !nameWords(name).some((w) => /^(תבלין|תיבול|תערובת)$/.test(w))) return false;
     return q.every((w) => !isForm(w) || has(w));
@@ -186,10 +188,15 @@
   // Sweets and snack aisles: a Kinder egg in "ביצי שוקולד", "אמיצ'לי אגוז" in "וופלים".
   const SWEETS_AISLE = /ממתק|שוקולד|סוכריות|וופל|ביסקוו|עוגיות|חטיפ|בייגלה|פריכיות/;
   const SWEETS_QUERY = /שוקולד|סוכרי|וופל|ביסקוו|עוגי|חטיף|ממתק|בייגלה|פריכי|קקאו|לוטוס|מרשמלו|סוכריות/;
+  // Leaf aisles that name another kind of product: "פרוטיס אננס/מלון" in "יוגורט"
+  // for "מלון", "זית ירוק עשבי תיבול" in "זיתים", "לחם כפרי אגוזים" in "לחמים".
+  const LEAF_KINDS = [[/(^| )יוגורט/, /יוגורט|לבנה|לבן/], [/(^| )זיתים/, /זית/], [/(^| )קטשופ/, /קטשופ/], [/(^| )גלידו?ת/, /גליד/],
+    [/(^| )לחמים/, /לחם|לחמני|באגט|פית|חל[הו]|טורטי|בייגל|פרנה|ציאבטה|מצ/]];
   const drinkConflict = (query, cand) => {
     // The leaf aisle only: top levels are broad ("לחמים עוגות ועוגיות", "חלב ומשקאות חלב").
     const cat = String(cand.category || '').split(' / ').pop();
     const q = words(query).join(' ');
+    if (LEAF_KINDS.some(([leaf, wants]) => leaf.test(cat) && !wants.test(q))) return true;
     return (DRINK_AISLE.test(cat) && !DRINK_QUERY.test(q)) || (SWEETS_AISLE.test(cat) && !/פיצוח|אגוז|שקד/.test(cat) && !SWEETS_QUERY.test(q));
   };
   const isOtherProduct = (query, name) => {
