@@ -1,5 +1,5 @@
 {
-  "version": "0.16.0",
-  "notes": "ביוטיוב: כפתור למתכון המלא מהקישור בתיאור. מתכונים באנגלית מתורגמים לעברית",
-  "downloadUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/recipe-cart-il-0.16.0.zip"
+  "version": "0.16.1",
+  "notes": "תיקונים: מוצר שמופיע פעמיים מתאחד, מחירים שגויים נחסמים, ועוד מתכונים מיוטיוב",
+  "downloadUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/recipe-cart-il-0.16.1.zip"
 }
