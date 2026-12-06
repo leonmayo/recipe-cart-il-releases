@@ -94,7 +94,7 @@
     'דניאלה', 'מעדן', 'תה', 'קפה', 'קפסולות', 'בירה', 'סודה', 'יוגורט', 'גלידה', 'שניצל', 'סירופ', 'ריבת', 'ריבה', 'קציצות', 'שנייק', 'מרק', 'סלטי', 'גבינה', 'גבינת',
     'אטריות', 'פסטה', 'נודלס', 'קטשופ', 'מיונז',
     'דגני', 'גרנולה', 'מוזלי', 'קרקר', 'ליקר', 'איולי', 'נקניקיות', 'נקניק', 'פסטרמה', 'שורש',
-    'בייגלה', 'פריכיות', 'קינדר', 'וופל', 'ופל']); // "צ'וקטה בייגלה סרירצ'ה", "קינדר ביצת הפתעה" // "דגני סלקט בננה", "נקניקיות פרגיות", "שורש פטרוזיליה" // "אטריות עדשים כתומות", "קטשופ סרירצ'ה"
+    'בייגלה', 'פריכיות', 'קינדר', 'וופל', 'ופל', 'גלידה']); // "צ'וקטה בייגלה סרירצ'ה", "קינדר ביצת הפתעה" // "דגני סלקט בננה", "נקניקיות פרגיות", "שורש פטרוזיליה" // "אטריות עדשים כתומות", "קטשופ סרירצ'ה"
   // Named cheeses: "מוצרלה" is "גבינת מוצרלה", "גבינת קוטג'" is "קוטג' 9%".
   const CHEESES = new Set(['מוצרלה', 'פרמזן', 'פטה', 'בולגרית', 'קוטג', 'ריקוטה', 'מסקרפונה', 'חלומי', 'צפתית', 'גאודה', 'צדר', 'ברי', 'קממבר', 'כנען', 'חמד',
     'עיזים', 'רוקפור', 'גורגונזולה', 'אמנטל', 'גבע', 'עמק', 'שמנת', 'לבנה', 'צהובה', 'מלוחה', 'קשה']);
@@ -106,9 +106,17 @@
   const DRINK_QUERY = /(^| )(יין|ערק|בירה|וודקה|ליקר|ברנדי|קוניאק|רום|משקה|מיץ|קפה|תה|נס)( |$)/;
   const CHEESE_ADJECTIVES = new Set(['שמנת', 'לבנה', 'צהובה', 'מלוחה', 'קשה']);
   const isCheese = (w) => /^גבינ/.test(w);
-  const kindBase = (w) => (KINDS.has(w) ? w : /^[בו]/.test(w) && KINDS.has(w.slice(1)) ? w.slice(1) : ''); // "ברוטב"; "לקציצות" is only a use
+  const kindOf = (w) => (KINDS.has(w) ? w : w.endsWith('ת') && KINDS.has(w.slice(0, -1) + 'ה') ? w.slice(0, -1) + 'ה' : ''); // "גלידת"
+  const kindBase = (w) => kindOf(w) || (/^[בו]/.test(w) && kindOf(w.slice(1))) || ''; // "ברוטב"; "לקציצות" is only a use
+  // Form words in a name that the query lacks: seeds, flour, juice, oil, extract.
+  const NAME_FORMS = /^(זרעי|קמח|מיץ|שמן|תמצית|רכז)$/;
   function kindConflict(query, name) {
     const q = words(query);
+    const n = words(name).filter((w) => !NEUTRAL.has(w) && !/^\d/.test(w));
+    // The query names the kind and the name starts with it: "ממרח עוגיות לוטוס" for "ממרח לוטוס".
+    if (kindBase(q[0] || '') && n.length && kindBase(n[0]) === kindBase(q[0])) return false;
+    // "זרעי סלרי" for "שורש סלרי", "מיץ לימון" for "לימון", "שמן שומשום" for "שומשום".
+    if (n.some((w) => NAME_FORMS.test(w) && !q.includes(w)) && !q.some((w) => /^(ציה|פשתן|קנבוס)$/.test(w))) return true;
     const qBases = new Set(q.map((w) => kindBase(w) || w));
     const qHasCheese = q.some((w) => isCheese(w) || (CHEESES.has(w) && !CHEESE_ADJECTIVES.has(w))); // "ביצה קשה" is no cheese
     return words(name).some((w) => {
@@ -139,8 +147,9 @@
     const qk = kindsIn(q);
     const nk = kindsIn(n);
     if (qk.length && nk.length && !nk.some((k) => qk.includes(k))) return true;
-    // A produce or pantry query never wants a meat product.
-    const qMeaty = q.some((w) => MEAT_WORDS.test(w) || CUTS.test(w));
+    if (qk.length && n.some((w) => /^(טבעוני|טבעונית|צמחי|צמחית|תחליף)$/.test(w))) return true; // "שווארמה טבעונית" for "שווארמה הודו"
+    // A produce, pantry or spice query never wants a meat product ("תבלין קציצות").
+    const qMeaty = !/^(תבלין|תיבול|תערובת)$/.test(q[0] || '') && q.some((w) => MEAT_WORDS.test(w) || CUTS.test(w));
     return !qMeaty && n.some((w) => MEAT_WORDS.test(w));
   }
 
@@ -155,10 +164,11 @@
   // match a word that says which one: "אבקת סוכר" is no "אבקת פסיליום".
   const GENERIC = new Set(['אבקת', 'אבקה', 'קמח', 'תבלין', 'תבליני', 'רוטב', 'גבינת', 'גבינה', 'מיץ', 'שמן', 'תערובת', 'עלי', 'עלים', 'זרעי', 'זרעים',
     'פסטה', 'אטריות', 'ממרח', 'תמצית', 'חמאת', 'רכז', 'בשר', 'גרגירי',
-    'קפה', 'פלפל', 'רצועות', 'שלם', 'שלמה', 'שלמים', 'גרעיני', 'נתחי', 'בצלצלי']); // "קפה טורקי" is no "נס קפה", "פלפל אדום" no "פלפל צ'ילי"
+    'קפה', 'פלפל', 'רצועות', 'שלם', 'שלמה', 'שלמים', 'גרעיני', 'נתחי', 'בצלצלי',
+    'סטייק', 'פירורי', 'ריבת', 'סלט']); // "סטייק דנוור" is no "סטייק פרגית", "ריבת תות" no "ריבת תפוזים" // "קפה טורקי" is no "נס קפה", "פלפל אדום" no "פלפל צ'ילי"
   // Words that name the form: without them it's another product
   // ("קמח תפוחי אדמה" is not potatoes, "זרעי כוסברה" not fresh coriander).
-  const FORMS = new Set(['קמח', 'מיץ', 'שמן', 'רוטב', 'זרעי', 'תמצית', 'חמאת', 'ממרח', 'רכז']);
+  const FORMS = new Set(['קמח', 'מיץ', 'שמן', 'רוטב', 'זרעי', 'תמצית', 'חמאת', 'ממרח', 'רכז', 'ריבת', 'לשתייה', 'לשתיה']); // drinking yogurt
   function nearMatch(query, name) {
     const q = words(query).filter((w) => !NEUTRAL.has(w) && !/^\d/.test(w));
     const n = nameWords(name).map(stem);
@@ -169,6 +179,8 @@
     if (!head || !has(head)) return false;
     // "אבקת מרק" is not "שקדי מרק"; but "אבקת קינמון" may be "קינמון טחון".
     const isForm = (w) => FORMS.has(w) || (w === 'אבקת' && !SPICES.has(head) && head !== 'קארי');
+    // A spice blend must be a spice: "קציצות המבורגר" is no "תבלין קציצות".
+    if (q[0] === 'תבלין' && !nameWords(name).some((w) => /^(תבלין|תיבול|תערובת)$/.test(w))) return false;
     return q.every((w) => !isForm(w) || has(w));
   }
   // Sweets and snack aisles: a Kinder egg in "ביצי שוקולד", "אמיצ'לי אגוז" in "וופלים".
