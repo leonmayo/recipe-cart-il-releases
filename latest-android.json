@@ -1,6 +1,6 @@
 {
-  "version": "0.4.7",
-  "versionCode": 26,
-  "notes": "האפליקציה בודקת עדכונים גם כשחוזרים אליה, ומציגה את מספר הגרסה בתחתית המסך",
-  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.4.7.apk"
+  "version": "0.5.0",
+  "versionCode": 29,
+  "notes": "התאמת מוצרים מדויקת יותר, מלח, סוכר ושמן מסומנים רק כשצריך הרבה, וביוטיוב קודם המתכון המקושר",
+  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.5.0.apk"
 }
