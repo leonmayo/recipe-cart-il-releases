@@ -2,6 +2,8 @@
 
 Last updated: December 2026
 
+[עברית](PRIVACY.he.md)
+
 **Short version:** what the extension stores stays in your browser. It talks to the supermarket sites you use, and sends us anonymous usage counts and error reports so we can tell what works and fix what breaks. Those never include your name, address, account, what you actually bought, or the pages you read. You can turn them off in the settings page.
 
 ## What the extension stores, and where
@@ -43,7 +45,7 @@ About every 10 minutes, if anything happened, the extension sends a small batch 
 
 Each batch also has the extension version and a random install id. The id isn't linked to you, your Google account or any store account, and it's replaced with a new one every 30 days. Times are rounded to the minute.
 
-Never sent: your address or branch, your name, your store account or cart contents beyond the counts above, product names or prices, the address of the page you're on, or anything you type. The server doesn't store IP addresses. Data is kept for 120 days, then deleted, and is used only to improve the extension and to report overall numbers (for example "300 weekly users").
+Never sent: your address or branch, your name, your store account or cart contents beyond the counts above, product names or prices, the address of the page you're on, or anything you type (except a report you choose to send). The server doesn't store IP addresses. Data is kept for 120 days, then deleted, and is used only to improve the extension and to report overall numbers (for example "300 weekly users").
 
 **Turning it off:** in the settings page, under "עזרה בשיפור התוסף", untick the first box to stop all usage counts and error reports (anything not yet sent is deleted), or only the second to stop sending unmatched ingredient lines.
 
