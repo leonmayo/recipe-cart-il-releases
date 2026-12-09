@@ -53,11 +53,10 @@
     <h2>להזמין את כל המצרכים בלחיצה אחת</h2>
     <p>התוסף <b>מתכון לסל</b> ל-Chrome במחשב בודק באיזה סופר (שופרסל, רמי לוי, קרפור, טיב טעם, קשת טעמים) יש את כל המצרכים, מחבר מצרכים שחוזרים בכמה מתכונים וממלא את הסל. הוא חינמי.</p>
     <ol>
-      <li>מורידים את הקובץ וחולצים אותו לתיקייה קבועה.</li>
-      <li>ב-Chrome פותחים <b>chrome://extensions</b>, מדליקים "מצב מפתח" ובוחרים "טען פריט לא ארוז".</li>
+      <li>פותחים את התוסף בחנות Chrome ולוחצים "הוספה ל-Chrome".</li>
       <li>חוזרים לקישור הזה ומוסיפים את הארוחה.</li>
     </ol>
-    <a class="btn" id="download" href="https://github.com/leonmayo/recipe-cart-il-releases">להורדת התוסף</a><a class="btn ghost" href="https://github.com/leonmayo/recipe-cart-il-releases/blob/main/%D7%94%D7%AA%D7%A7%D7%A0%D7%94.md">הוראות התקנה מלאות</a>
+    <a class="btn" id="download" href="https://chromewebstore.google.com/detail/conppgmhnbomblaibcndgieepbbpohbk" target="_blank" rel="noopener">התקנה מחנות Chrome</a><a class="btn ghost" href="https://github.com/leonmayo/recipe-cart-il-releases/blob/main/%D7%94%D7%AA%D7%A7%D7%A0%D7%94.md">הוראות התקנה מלאות</a>
     <p class="note">בינתיים, רשימת המצרכים של כל מתכון מופיעה למעלה תחת "המצרכים".</p>
   </section>
 
@@ -123,11 +122,6 @@
   }
   new MutationObserver(extensionState).observe(document.documentElement, { attributes: true, attributeFilter: ['data-matkon-lasal'] });
   extensionState();
-
-  // Link the download button to the newest release.
-  fetch('latest.json', { cache: 'no-store' }).then((r) => r.json()).then((l) => {
-    if (l && /^https:\/\/raw\.githubusercontent\.com\/leonmayo\/recipe-cart-il-releases\//.test(l.downloadUrl)) $('download').href = l.downloadUrl;
-  }).catch(() => {});
 
   window.addEventListener('hashchange', show);
   show();
