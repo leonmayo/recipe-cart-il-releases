@@ -1,5 +1,5 @@
 {
-  "version": "0.16.1",
-  "notes": "תיקונים: מוצר שמופיע פעמיים מתאחד, מחירים שגויים נחסמים, ועוד מתכונים מיוטיוב",
-  "downloadUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/recipe-cart-il-0.16.1.zip"
+  "version": "0.18.27",
+  "notes": "מתכון לסל עבר לחנות Chrome ומתעדכן שם לבד. התקינו משם והסירו את העותק הישן.",
+  "downloadUrl": "https://github.com/leonmayo/recipe-cart-il-releases#readme"
 }
