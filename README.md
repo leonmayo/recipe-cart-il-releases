@@ -2,9 +2,7 @@
 
 התקנת התוסף ל-Chrome: [מתכון לסל בחנות Chrome](https://chromewebstore.google.com/detail/conppgmhnbomblaibcndgieepbbpohbk) (מתעדכן לבד)
 
-קובץ zip ישן (רק למצב מפתח): [recipe-cart-il-0.16.1.zip](https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/recipe-cart-il-0.16.1.zip)
-
-אפליקציית אנדרואיד: [matkon-lasal-0.4.7.apk](https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.4.7.apk) (מגרסה 0.4.1 היא מתעדכנת לבד)
+אפליקציית אנדרואיד: [matkon-lasal-0.5.1.apk](https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.5.1.apk) (מי שהתקין גרסה קודמת צריך להסיר אותה פעם אחת לפני ההתקנה)
 
 הוראות התקנה ועדכון: [התקנה.md](התקנה.md)
 
