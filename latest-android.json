@@ -1,6 +1,6 @@
 {
-  "version": "0.6.0",
-  "versionCode": 32,
-  "notes": "מתכונים מאינסטגרם ומפייסבוק: משתפים את הפוסט לאפליקציה ומקבלים סל. כשאין בפוסט רשימת מצרכים, אפשר להדביק אותה",
-  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.6.0.apk"
+  "version": "0.7.0",
+  "versionCode": 33,
+  "notes": "כמו בתוסף: כל הרשתות מוצגות מיד, כתובת למשלוח, ארוחה של כמה מתכונים, הרשת הקבועה שלכם ומראה חדש. קריאה מדויקת יותר של מתכונים מאינסטגרם",
+  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.0.apk"
 }
