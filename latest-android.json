@@ -1,6 +1,6 @@
 {
-  "version": "0.7.0",
-  "versionCode": 33,
-  "notes": "כמו בתוסף: כל הרשתות מוצגות מיד, כתובת למשלוח, ארוחה של כמה מתכונים, הרשת הקבועה שלכם ומראה חדש. קריאה מדויקת יותר של מתכונים מאינסטגרם",
-  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.0.apk"
+  "version": "0.7.1",
+  "versionCode": 34,
+  "notes": "תיקון: בדיקת הרשתות והחיפוש של העיר עובדים עכשיו בטלפון. כל רשת נבדקת דרך האתר שלה, כמו בתוסף",
+  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.1.apk"
 }
