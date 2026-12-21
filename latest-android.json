@@ -1,6 +1,6 @@
 {
-  "version": "0.5.1",
-  "versionCode": 30,
-  "notes": "חתימה קבועה לאפליקציה (צריך להסיר את הגרסה הקודמת פעם אחת), טעינה מהירה יותר וחיפוש מהיר יותר בחנות",
-  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.5.1.apk"
+  "version": "0.6.0",
+  "versionCode": 32,
+  "notes": "מתכונים מאינסטגרם ומפייסבוק: משתפים את הפוסט לאפליקציה ומקבלים סל. כשאין בפוסט רשימת מצרכים, אפשר להדביק אותה",
+  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.6.0.apk"
 }
