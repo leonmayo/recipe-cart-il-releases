@@ -1,6 +1,6 @@
 {
-  "version": "0.7.6",
-  "versionCode": 39,
-  "notes": "שוקולד צ'יפס ממתכונים באנגלית, עוד צורות כתיב של שמות יישובים",
-  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.6.apk"
+  "version": "0.7.7",
+  "versionCode": 40,
+  "notes": "הודעת עדכון בחלון, עם פירוט שאפשר לפתוח\nבהגדרות אפשר להוסיף מצרכים שתמיד יש בבית, או לבחור מהצעות מוכנות",
+  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.7.apk"
 }
