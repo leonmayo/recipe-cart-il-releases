@@ -1,6 +1,6 @@
 {
-  "version": "0.7.4",
-  "versionCode": 37,
-  "notes": "תיקון: מוצרים לפי שם מותג, כמו נוטלה ואוראו, נמצאים עכשיו בחנויות",
-  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.4.apk"
+  "version": "0.7.5",
+  "versionCode": 38,
+  "notes": "מסכים פשוטים וקצרים יותר: פחות טקסט בהשוואה, ברשימת המוצרים ובסיום",
+  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.5.apk"
 }
