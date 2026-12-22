@@ -1,6 +1,6 @@
 {
-  "version": "0.7.2",
-  "versionCode": 35,
-  "notes": "תיקון: האפליקציה פונה לכל רשת בעדינות. רשת שחוסמת את הטלפון לא נבדקת שוב לחצי שעה, כדי שהחסימה תעבור",
-  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.2.apk"
+  "version": "0.7.3",
+  "versionCode": 36,
+  "notes": "תיקונים: מסך הכתובת עובד כמו שצריך (חיפוש העיר ושמירת הכתובת), ושמות מתכונים מאינסטגרם בלי סימנים מיותרים",
+  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.3.apk"
 }
