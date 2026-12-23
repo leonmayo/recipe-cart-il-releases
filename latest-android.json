@@ -1,6 +1,6 @@
 {
-  "version": "0.7.11",
-  "versionCode": 44,
-  "notes": "מספר הגרסה מופיע למעלה, מתחת לשם האפליקציה",
-  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.11.apk"
+  "version": "0.7.12",
+  "versionCode": 45,
+  "notes": "כפתור \"☆ שמירה\" בראש ההשוואה שומר את המתכון ב\"המתכונים שלי\"\n\"המתכונים שלי\" מופיע במסך הפתיחה כבר מההתחלה",
+  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.12.apk"
 }
