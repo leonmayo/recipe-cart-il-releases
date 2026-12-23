@@ -1,6 +1,6 @@
 {
-  "version": "0.7.9",
-  "versionCode": 42,
-  "notes": "אחרי \"לא עכשיו\", הודעת העדכון חוזרת בפעם הבאה שפותחים את האפליקציה",
-  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.9.apk"
+  "version": "0.7.10",
+  "versionCode": 43,
+  "notes": "במסך הפתיחה יש עכשיו \"המתכונים שלי\": המתכונים שפתחתם, והכוכב שומר מתכון למעלה\nלחיצה על מתכון מהרשימה פותחת אותו שוב, בלי לחפש אותו מחדש",
+  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.10.apk"
 }
