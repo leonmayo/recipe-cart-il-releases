@@ -1,6 +1,6 @@
 {
-  "version": "0.7.7",
-  "versionCode": 40,
-  "notes": "הודעת עדכון בחלון, עם פירוט שאפשר לפתוח\nבהגדרות אפשר להוסיף מצרכים שתמיד יש בבית, או לבחור מהצעות מוכנות",
-  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.7.apk"
+  "version": "0.7.8",
+  "versionCode": 41,
+  "notes": "בהגדרות רואים מה ענה כל אתר רשת בפעם האחרונה, וזה נשלח גם בדיווח בוואטסאפ\nרשת שלא הצלחנו לבדוק מראה קוד קצר, כמו (403)\nמוצרים לפי שם מותג (נס קפה, פילדלפיה, מקופלת, לוטוס) נמצאים נכון",
+  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.8.apk"
 }
