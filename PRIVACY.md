@@ -2,7 +2,7 @@
 
 Last updated: December 2026
 
-[עברית](PRIVACY.he.md)
+[עברית](https://github.com/leonmayo/recipe-cart-il-releases/blob/main/PRIVACY.he.md)
 
 **Short version:** what the extension stores stays in your browser. It talks to the supermarket sites you use, and sends us anonymous usage counts and error reports so we can tell what works and fix what breaks. Those never include your name, address, account, what you actually bought, or the pages you read. You can turn them off in the settings page.
 
@@ -24,7 +24,6 @@ Nothing is stored anywhere else. Uninstalling the extension deletes all of it.
 
 - **Recipe pages:** the extension reads the recipe on the page you're viewing (its ingredient list) inside your browser. Nothing from those pages is sent anywhere except the ingredient names below. On YouTube, to find the ingredients, the extension may fetch the video's captions and a recipe page linked in the video's description, the same as opening that link.
 - **Supermarket sites** (shufersal.co.il, rami-levy.co.il, carrefour.co.il, tivtaam.co.il, keshet-teamim.co.il): ingredient names are sent to their product search, the same as typing them in the site's search box. Your city and street are sent to Rami Levy's address lookup and delivery check, and your city is matched against the delivery areas the Self-Point stores (Carrefour, Tiv Taam, Keshet Teamim) publish. When you fill a cart, the chosen products are added through the store's own site, with your normal session on that site.
-- **GitHub** (raw.githubusercontent.com): about twice a day the extension downloads a small public file that says what the latest version is. Nothing about you is sent with it; like any web request, GitHub sees your IP address.
 - **Our own server, only when you send a problem report ("ספרו לנו"):** you write what went wrong and press send. The report holds what you wrote (with e-mail addresses and phone numbers removed), the extension version, the random install id below, the chain, and, for a report from the comparison or the cart, the recipe's name and link and short lines on what the extension showed (for example which ingredients were missing). It's sent only when you press send, even if usage counts are off. We read reports on our server's summary page, and may copy them to a private issue list on GitHub that only the developers can see. They're kept for 120 days.
 - **Our own server, for anonymous usage counts and error reports** (unless you turn them off in the settings page). See the next section.
 - **No one else.** No ads, no third-party analytics or trackers, and no data is sold or shared.
@@ -48,6 +47,14 @@ Each batch also has the extension version and a random install id. The id isn't 
 Never sent: your address or branch, your name, your store account or cart contents beyond the counts above, product names or prices, the address of the page you're on, or anything you type (except a report you choose to send). The server doesn't store IP addresses. Data is kept for 120 days, then deleted, and is used only to improve the extension and to report overall numbers (for example "300 weekly users").
 
 **Turning it off:** in the settings page, under "עזרה בשיפור התוסף", untick the box to stop all usage counts and error reports (anything not yet sent is deleted). To stop only the unmatched ingredient lines, untick that box under "הגדרות נוספות" ("שורות מצרכים שלא מצאנו").
+
+## The Android app
+
+The Android app (מתכון לסל for phones) works like the extension. What it keeps (the delivery address, saved recipes and history, the "always at home" list, remembered choices, how each chain last answered) stays in the app's own storage on the phone, and uninstalling the app deletes it. It talks to the five supermarket sites as the extension does, and once a day it reads a small file in our public releases repo on GitHub to see whether a newer version is out.
+
+Since version 0.7.17 the app also sends the same anonymous usage counts and error reports as the extension, listed in the table above, to the same server, at most every 10 minutes and only when something happened. For a found recipe it also sends how the recipe came in (a shared post, a pasted list, a saved recipe, or a link). Each batch carries the app's version and a random install id, replaced every 30 days. Since 0.7.17 a problem report ("ספרו לנו", in the comparison, the cart or the settings page) also goes to our server as it does from the extension, only when you write it and press send, even if usage counts are off. It holds what you wrote (with e-mail addresses and phone numbers removed), the app version and the random install id, and, for a report from the comparison or the cart, the recipe's name and link and short lines on what the app showed. Since that version the app also asks "how did the cart turn out?" (👍/👎) after filling the cart, and the answer goes with the usage counts.
+
+**How to turn it off in the app:** open the settings page from the recipe screen and untick the box under "עזרה בשיפור האפליקציה". Anything not yet sent is deleted.
 
 ## Permissions and why
 
