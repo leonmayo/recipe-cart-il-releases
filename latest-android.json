@@ -1,6 +1,6 @@
 {
-  "version": "0.7.16",
-  "versionCode": 49,
-  "notes": "המחיר של כל רשת כולל עכשיו את דמי המשלוח, ומינימום ההזמנה מופיע כשיש\nבמתכונים שלי: \"+ לארוחה\" על כמה מתכונים, ואז הזמנה אחת לכולם בסל אחד",
-  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.16.apk"
+  "version": "0.7.17",
+  "versionCode": 50,
+  "notes": "אחרי מילוי הסל: \"איך יצא הסל?\" 👍/👎, ו\"ספרו לנו\" שולח את הדיווח ישר אלינו\nבדיקה חוזרת של אותו מתכון לא פונה שוב לרשתות, כדי שלא יחסמו את הטלפון\nספירות שימוש אנונימיות שעוזרות לנו לדעת מה עובד. אפשר לכבות בהגדרות",
+  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.17.apk"
 }
