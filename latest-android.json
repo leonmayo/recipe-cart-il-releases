@@ -1,6 +1,6 @@
 {
-  "version": "0.7.17",
-  "versionCode": 50,
-  "notes": "אחרי מילוי הסל: \"איך יצא הסל?\" 👍/👎, ו\"ספרו לנו\" שולח את הדיווח ישר אלינו\nבדיקה חוזרת של אותו מתכון לא פונה שוב לרשתות, כדי שלא יחסמו את הטלפון\nספירות שימוש אנונימיות שעוזרות לנו לדעת מה עובד. אפשר לכבות בהגדרות",
-  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.17.apk"
+  "version": "0.7.18",
+  "versionCode": 51,
+  "notes": "הסל מוצא יותר מוצרים נכונים: קיצורים כמו \"א. אפייה\" ו\"שמ\"ז\", פלפלים, לבבות עוף ועוד\nכשיש אריזה זולה יותר של אותו מוצר שמספיקה למתכון, היא מוצעת ראשונה",
+  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.18.apk"
 }
