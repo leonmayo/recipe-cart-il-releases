@@ -1,6 +1,6 @@
 {
-  "version": "0.7.21",
-  "versionCode": 54,
-  "notes": "מתכונים מאתר בישולים ומשף לבן נקראים נכון\nבחירות מדויקות יותר בסופר: גבינה מגורדת, גודל דבש ומיץ, ובלי מוצרים שאינם מזון\nמייפל הוא סירופ מייפל, ומיץ לימון טרי הוא לימונים\nברוקולי טרי לפני קפוא, אלא אם המתכון מבקש קפוא",
-  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.21.apk"
+  "version": "0.7.22",
+  "versionCode": 55,
+  "notes": "ברוקולי טרי לפני קפוא, וסירופ מייפל אמיתי ולא חיקוי\nכשאתר של רשת עונה לא כרגיל, בודקים שוב בשקט\nכפתור \"חזרה לאפליקציה\" במסך הסל של הרשת\nשרימפס במתכון באנגלית נקרא נכון, ושמן שומשום כבר לא נחשב \"כנראה יש בבית\"",
+  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.22.apk"
 }
