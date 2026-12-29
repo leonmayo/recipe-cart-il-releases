@@ -1,6 +1,6 @@
 {
-  "version": "0.7.22",
-  "versionCode": 55,
-  "notes": "ברוקולי טרי לפני קפוא, וסירופ מייפל אמיתי ולא חיקוי\nכשאתר של רשת עונה לא כרגיל, בודקים שוב בשקט\nכפתור \"חזרה לאפליקציה\" במסך הסל של הרשת\nשרימפס במתכון באנגלית נקרא נכון, ושמן שומשום כבר לא נחשב \"כנראה יש בבית\"",
-  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.22.apk"
+  "version": "0.7.23",
+  "versionCode": 56,
+  "notes": "אשל, ליים ושוקי טלה נמצאים נכון יותר, בלי משקאות ומארזי מתנה\nתותים טריים לפני מוצרים בטעם תות\nשורות מתכון עם הערות או כמויות משובשות נקראות נכון יותר",
+  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.23.apk"
 }
