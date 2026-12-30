@@ -1,6 +1,6 @@
 {
-  "version": "0.7.26",
-  "versionCode": 59,
-  "notes": "טונה במים כשהמתכון מבקש במים, פירות יבשים ולא טריים\nגבינות מגוררות של השף הלבן נמצאות בכל הרשתות\nפחות מוצרים שגויים בעגלה בכל חמש הרשתות",
-  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.26.apk"
+  "version": "0.7.27",
+  "versionCode": 60,
+  "notes": "כפתור החזרה של אנדרואיד חוזר למסך הקודם ולא סוגר את האפליקציה\nהכוכב ב\"המתכונים שלי\" נשאר בשורה שלחצתם עליה\nאותו פוסט מאינסטגרם נשמר פעם אחת בלבד\nבשר טחון קפוא מתאים כשהמתכון לא מבקש טרי",
+  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.27.apk"
 }
