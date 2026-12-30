@@ -1,6 +1,6 @@
 {
-  "version": "0.7.23",
-  "versionCode": 56,
-  "notes": "אשל, ליים ושוקי טלה נמצאים נכון יותר, בלי משקאות ומארזי מתנה\nתותים טריים לפני מוצרים בטעם תות\nשורות מתכון עם הערות או כמויות משובשות נקראות נכון יותר",
-  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.23.apk"
+  "version": "0.7.24",
+  "versionCode": 57,
+  "notes": "משמשים מיובשים נמצאים נכון, במקום ריבת משמש\nשזיפים מיובשים ללא גלעין נמצאים נכון יותר",
+  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.24.apk"
 }
