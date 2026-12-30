@@ -1,6 +1,6 @@
 {
-  "version": "0.7.24",
-  "versionCode": 57,
-  "notes": "משמשים מיובשים נמצאים נכון, במקום ריבת משמש\nשזיפים מיובשים ללא גלעין נמצאים נכון יותר",
-  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.24.apk"
+  "version": "0.7.25",
+  "versionCode": 58,
+  "notes": "חלב רגיל במקום חלב ללא לקטוז, ומלפפונים טריים במקום חמוצים\nקמח, פסטה ופירורי לחם ללא גלוטן נשארים ללא גלוטן\nבחירות מדויקות יותר בכל חמש הרשתות",
+  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.25.apk"
 }
