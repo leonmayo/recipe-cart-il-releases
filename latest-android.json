@@ -1,6 +1,6 @@
 {
-  "version": "0.7.29",
-  "versionCode": 62,
-  "notes": "כמויות נקראות נכון: \"1,000 גרם\" הוא קילו, ומשקל \"כל אחת\" מוכפל במספר היחידות\nשני מצרכים שבחרו את אותו מוצר בשופרסל נכנסים לסל בכמות של שניהם\nלחיצה נוספת אחרי שהאתר לא ענה בזמן לא מוסיפה את הכל פעמיים\nהמחיר בהשוואה זהה למחיר ברשימה באתר הרשת\nאחרי החלפת כתובת נשמרים הסניפים של הכתובת החדשה",
-  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.29.apk"
+  "version": "0.7.30",
+  "versionCode": 63,
+  "notes": "ג׳ינג׳ר טרי נמצא כשורש ולא כתבלין\nשמנת להקצפה, גבינה בולגרית וטבסקו רגיל נבחרים נכון\nבשר טרי לא מוחלף בשימורים, ובוטנים לא נבחרים בקליפה",
+  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.30.apk"
 }
