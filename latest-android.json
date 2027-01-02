@@ -1,7 +1,7 @@
 {
-  "version": "0.7.31",
-  "versionCode": 64,
-  "notes": "כפתור \"מילוי הסל\" במקום \"הזמנה\", וטקסט אפור כהה וקריא יותר\nהלשוניות בתחתית המסך, ו\"מתכונים אחרונים\" במקום \"המתכונים שלי\"\nאתרי הרשתות לא יכולים לקרוא את נתוני האפליקציה",
-  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.31.apk",
-  "commit": "3c90d0d60a195c2c3a2efee1abe1ce5feaefade6"
+  "version": "0.7.32",
+  "versionCode": 65,
+  "notes": "אייקונים חדשים וכפתורים ברורים יותר\nמחירים משוערים בשקלים שלמים, ו-✕ מחזיר למקום שממנו באתם\nהמסכים מתאימים גם לגופן גדול בטלפון",
+  "apkUrl": "https://raw.githubusercontent.com/leonmayo/recipe-cart-il-releases/main/matkon-lasal-0.7.32.apk",
+  "commit": "72363bbbb1eb5a756e2e9f2689d97b1167471043"
 }
